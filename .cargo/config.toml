@@ -1,0 +1,17 @@
+# Forward compatibility for SWC Wasm plugins.
+#
+# Since @swc/core 1.15 the host and the plugin exchange the AST with the
+# self-describing cbor scheme and compile every AST enum with an `Unknown`
+# variant, so a plugin can survive AST additions made by a newer host. That
+# only holds if the plugin is built with `swc_ast_unknown` enabled: the flag is
+# what makes the generated `match` arms tolerate variants the plugin does not
+# know about. Without it a newer host that introduces a variant (or a field)
+# the plugin has never seen can panic inside the Wasm module -- which surfaces
+# as "out of bounds memory access" from the host instead of a clear error.
+#
+# https://swc.rs/docs/plugin/selecting-swc-core
+# https://github.com/swc-project/website/blob/main/apps/website/docs/docs/plugin/ecmascript/compatibility.mdx
+[target.'cfg(target_arch = "wasm32")']
+rustflags = [
+  "--cfg=swc_ast_unknown"
+]

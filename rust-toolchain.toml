@@ -1,0 +1,16 @@
+# Single source of truth for the Rust toolchain used to build the SWC Wasm plugin.
+#
+# `@hyperse/inspector-swc-plugin` ships a compiled `.wasm` artifact, so the
+# toolchain is pinned to an exact stable release instead of floating on
+# `stable`: the published binary should be reproducible, and a new Rust release
+# should not silently change the bytes we publish.
+#
+# The `targets`/`components` entries are installed automatically by rustup, so
+# CI does not depend on the runner image happening to ship a Rust toolchain.
+#
+# When bumping this, keep `rust-version` in the root `Cargo.toml` (the minimum
+# supported Rust) at or below the pinned channel.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-wasip1"]

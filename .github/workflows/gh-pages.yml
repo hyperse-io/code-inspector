@@ -40,6 +40,12 @@ jobs:
       - name: 📥 Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
+      - name: 📥 Install pinned Rust toolchain
+        # `rust-toolchain.toml` pins the channel and target used to build the
+        # wasm artifact. `rustup toolchain install` honours that file, so the
+        # site is built with the same compiler as the published plugin.
+        run: rustup toolchain install
+
       - name: 📥 Add wasm32-wasip1 target
         run: rustup target add wasm32-wasip1
 

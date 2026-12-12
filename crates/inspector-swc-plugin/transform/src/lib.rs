@@ -97,6 +97,12 @@ impl VisitMut for InspectorPlugin {
                             JSXElementName::JSXMemberExpr(member) => member.prop.sym.to_string(),
                             JSXElementName::JSXNamespacedName(namespaced) =>
                                 namespaced.name.sym.to_string(),
+                            // `swc_ast_unknown` makes the AST enums non-exhaustive so that a
+                            // plugin built against an older `swc_core` keeps compiling (and
+                            // running) against a host that understands newer AST variants.
+                            // We only ever read the element name for the trace attribute, so
+                            // an unknown variant can safely fall back to an empty name.
+                            _ => String::new(),
                         }
                     )
                     .into(),

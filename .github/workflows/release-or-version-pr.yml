@@ -24,7 +24,18 @@ jobs:
         with:
           components: rustfmt, clippy
 
+      - name: 📥 Install pinned Rust toolchain
+        # `rust-toolchain.toml` pins the channel (and the wasm32-wasip1 target)
+        # used to compile the published wasm artifact. `dtolnay/rust-toolchain`
+        # installs the `stable` channel, which rustup treats as a different
+        # toolchain even when the version matches, so install the pinned channel
+        # explicitly and do not rely on rustup's deprecated auto-install.
+        run: rustup toolchain install
+
       - name: 📥 Add wasm32-wasip1 target
+        # Covers the `stable` default toolchain as well: cargo picks the pinned
+        # toolchain inside the repo, but anything invoked outside the workspace
+        # root falls back to the default and would otherwise lack the target.
         run: rustup target add wasm32-wasip1
 
       - name: 📥 Verify Rust toolchain  

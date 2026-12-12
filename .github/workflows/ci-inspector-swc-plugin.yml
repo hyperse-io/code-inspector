@@ -59,7 +59,14 @@ jobs:
       - name: 📥 Monorepo install
         uses: ./.github/actions/yarn-nm-install
 
-      - name: Add wasm32-wasip1 target
+      - name: 📥 Install Rust toolchain
+        # The wasm artifact is built here, so do not depend on the runner image
+        # shipping a Rust toolchain. `rust-toolchain.toml` pins the channel and
+        # selects the wasm32-wasip1 target; `rustup toolchain install` installs
+        # both without relying on deprecated auto-install behaviour.
+        run: rustup toolchain install
+
+      - name: 📥 Add wasm32-wasip1 target
         run: rustup target add wasm32-wasip1
 
       - name: Unit tests
