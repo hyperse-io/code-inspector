@@ -1,5 +1,16 @@
 # @example/example-webpack
 
+## 1.1.27
+
+### Patch Changes
+
+- Updated dependencies [[`9c95f81`](https://github.com/hyperse-io/code-inspector/commit/9c95f81ac0ccc89ed75a217cea1d91da947b113b), [`12111d2`](https://github.com/hyperse-io/code-inspector/commit/12111d226b893f54d97039edc287250732aa97cf)]:
+  - @hyperse/inspector-common@2.1.0
+  - @hyperse/inspector-middleware@2.0.5
+  - @hyperse/inspector-swc-plugin@2.1.0
+  - @hyperse/inspector@2.0.5
+  - @hyperse/inspector-babel-plugin@2.0.5
+
 ## 1.1.26
 
 ### Patch Changes

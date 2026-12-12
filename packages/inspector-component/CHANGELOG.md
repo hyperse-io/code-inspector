@@ -1,5 +1,12 @@
 # @hyperse/inspector-component
 
+## 2.0.5
+
+### Patch Changes
+
+- Updated dependencies [[`9c95f81`](https://github.com/hyperse-io/code-inspector/commit/9c95f81ac0ccc89ed75a217cea1d91da947b113b)]:
+  - @hyperse/inspector-common@2.1.0
+
 ## 2.0.4
 
 ### Patch Changes
