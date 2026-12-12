@@ -7,7 +7,7 @@
     "moduleResolution": "nodenext",
     "paths": {}
   },
-  "include": ["./src/index.ts"],
+  "include": ["./src/index.ts", "./src/node.ts"],
   "exclude": [
     "**/*.stories.tsx",
     "**/*.stories.mdx",

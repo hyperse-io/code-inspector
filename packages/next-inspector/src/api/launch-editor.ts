@@ -7,6 +7,7 @@ import {
   type TrustedEditor,
   TrustedEditorEnum,
 } from '@hyperse/inspector-common';
+import { launchEditorWithPosition } from '@hyperse/inspector-common/node';
 import { getPackagesSync } from '@manypkg/get-packages';
 import { getInspectorConfig } from './get-inspector-config.js';
 
@@ -69,7 +70,11 @@ const handler = async (request: NextRequest) => {
 
   const editor = params.editor ? params.editor : trustedEditor;
 
-  launchEditor(filePathWithLines, editor);
+  // Editors that are missing from the `launch-editor` argument map would open
+  // the file without the line/column position, so we launch them ourselves.
+  if (!launchEditorWithPosition(editor, filePathWithLines)) {
+    launchEditor(filePathWithLines, editor);
+  }
 
   return Response.json({
     message: 'Editor launched',

@@ -23,6 +23,10 @@ export enum TrustedEditorEnum {
   VSCodiumInsiders = 'vscodium-insiders',
   Codium = 'codium',
   Cursor = 'cursor',
+  /**
+   * Grok Build (Cursor-compatible CLI, supports `-r -g <file>:<line>:<column>`)
+   */
+  GrokBuild = 'grok-build',
   WebStorm = 'webstorm',
   AppCode = 'appcode',
   Idea = 'idea',

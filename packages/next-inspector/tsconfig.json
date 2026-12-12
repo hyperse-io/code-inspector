@@ -8,6 +8,7 @@
     "incremental": true,
     "paths": {
       "@hyperse/inspector-common": ["../inspector-common/src/index.js"],
+      "@hyperse/inspector-common/node": ["../inspector-common/src/node.js"],
       "@hyperse/inspector-component": ["../inspector-component/src/index.js"],
       "@hyperse/inspector-swc-plugin": ["../inspector-swc-plugin/src/index.js"],
       "@hyperse/inspector": ["../inspector/src/index.js"],

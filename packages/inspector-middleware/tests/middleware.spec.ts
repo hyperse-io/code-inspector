@@ -6,10 +6,18 @@ import {
   launchEditorEndpoint,
   TrustedEditorEnum,
 } from '@hyperse/inspector-common';
+import { launchEditorWithPosition } from '@hyperse/inspector-common/node';
 import { createLaunchEditorMiddleware } from '../src/create-launch-editor-middleware.js';
 
 // Mock launch-editor module
 vi.mock('launch-editor');
+
+// Mock our own position-aware launcher, it spawns real processes.
+vi.mock('@hyperse/inspector-common/node', () => ({
+  launchEditorWithPosition: vi.fn(() => false),
+}));
+
+const mockedLaunchEditorWithPosition = vi.mocked(launchEditorWithPosition);
 
 describe('createLaunchEditorMiddleware', () => {
   let mockReq: any;
@@ -137,6 +145,57 @@ describe('createLaunchEditorMiddleware', () => {
 
     expect(launchEditor).toHaveBeenCalledWith(
       expect.any(String),
+      TrustedEditorEnum.VSCode
+    );
+  });
+
+  it('should accept grok-build as a trusted editor', () => {
+    mockReq.url = join(
+      '/',
+      launchEditorEndpoint,
+      `?fileName=test.js&editor=${TrustedEditorEnum.GrokBuild}`
+    );
+
+    middleware(mockReq, mockRes, mockNext);
+
+    expect(mockRes.statusCode).toBe(200);
+    expect(mockRes.end).toHaveBeenCalled();
+  });
+
+  it('should delegate position-aware editors to launchEditorWithPosition', () => {
+    mockedLaunchEditorWithPosition.mockReturnValueOnce(true);
+
+    mockReq.url = join(
+      '/',
+      launchEditorEndpoint,
+      `?fileName=test.js&lineNumber=10&editor=${TrustedEditorEnum.GrokBuild}`
+    );
+
+    middleware(mockReq, mockRes, mockNext);
+
+    expect(mockedLaunchEditorWithPosition).toHaveBeenCalledWith(
+      TrustedEditorEnum.GrokBuild,
+      expect.stringContaining(':10')
+    );
+    // `launch-editor` must not run twice for editors we handle ourselves.
+    expect(launchEditor).not.toHaveBeenCalled();
+    expect(mockRes.end).toHaveBeenCalled();
+  });
+
+  it('should fall back to launch-editor when the editor is not position-aware', () => {
+    mockedLaunchEditorWithPosition.mockReturnValueOnce(false);
+
+    mockReq.url = join(
+      '/',
+      launchEditorEndpoint,
+      `?fileName=test.js&editor=${TrustedEditorEnum.VSCode}`
+    );
+
+    middleware(mockReq, mockRes, mockNext);
+
+    expect(mockedLaunchEditorWithPosition).toHaveBeenCalled();
+    expect(launchEditor).toHaveBeenCalledWith(
+      expect.stringContaining('test.js'),
       TrustedEditorEnum.VSCode
     );
   });
