@@ -19,10 +19,12 @@ export default async function AboutPage() {
   const page = source.getPage(['about']);
   if (!page) notFound();
 
-  const MDX = page.data.body;
+  // Doc collections are async by default, so `page.data` holds the frontmatter
+  // while the compiled content and its outputs load on demand.
+  const { body: MDX, toc } = await page.data.load();
 
   return (
-    <DocsPage toc={page.data.toc}>
+    <DocsPage toc={toc}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>

@@ -18,5 +18,5 @@ export default defineConfig(
       },
     },
   ],
-  ['**/out', '**/.next', '**/.source']
+  ['**/out', '**/.next']
 );

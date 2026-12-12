@@ -2,14 +2,18 @@ import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
 import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins/remark-mdx-mermaid';
 import { remarkNpm } from 'fumadocs-core/mdx-plugins/remark-npm';
 import { remarkSteps } from 'fumadocs-core/mdx-plugins/remark-steps';
-import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import { defineConfig } from 'fumadocs-mdx/config';
 import { transformerTwoslash } from 'fumadocs-twoslash';
 import { remarkAutoTypeTable } from 'fumadocs-typescript';
 
-export const docs = defineDocs({
-  dir: 'content/docs',
-});
-
+/**
+ * Global MDX options only.
+ *
+ * Since Fumadocs MDX 16 the collections themselves are declared in app code
+ * with the Macro API — see `src/lib/source.ts`. `defineDocs` is no longer
+ * exported from `fumadocs-mdx/config`, and nothing generated is written to
+ * `.source` anymore.
+ */
 export default defineConfig({
   mdxOptions: {
     // `remarkMdxMermaid` rewrites ```mermaid fences into `<Mermaid />`, which is
