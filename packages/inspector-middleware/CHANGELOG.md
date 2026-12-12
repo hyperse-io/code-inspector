@@ -1,5 +1,31 @@
 # @hyperse/inspector-middleware
 
+## 2.0.5
+
+### Patch Changes
+
+- [`9c95f81`](https://github.com/hyperse-io/code-inspector/commit/9c95f81ac0ccc89ed75a217cea1d91da947b113b) Thanks [@tianyingchun](https://github.com/tianyingchun)! - Add `TrustedEditorEnum.GrokBuild` (`grok-build`) support.
+
+  `grok-build` is not part of the hard-coded argument map in `launch-editor`, so the
+  `lineNumber` / `columnNumber` used to be dropped and the file opened without the
+  caret position.
+
+  A new `@hyperse/inspector-common/node` subpath now exposes
+  `resolveEditorLaunchCommand` / `launchEditorWithPosition`, which resolve the
+  command for those editors and spawn it with `-r -g <file>:<line>:<column>`:
+
+  - The root `@hyperse/inspector-common` entry stays runtime-agnostic (no `node:`
+    imports) because it is shared with the browser client bundle.
+  - Both the Express middleware and the Next.js API handler consume the shared
+    `/node` helper, so `@hyperse/next-inspector` no longer depends on
+    `@hyperse/inspector-middleware`.
+  - The spawn helper attaches an `error` listener, so a missing editor binary no
+    longer crashes the dev server, and it routes through a shell on Windows so
+    `.cmd` shims are launched correctly.
+
+- Updated dependencies [[`9c95f81`](https://github.com/hyperse-io/code-inspector/commit/9c95f81ac0ccc89ed75a217cea1d91da947b113b)]:
+  - @hyperse/inspector-common@2.1.0
+
 ## 2.0.4
 
 ### Patch Changes
